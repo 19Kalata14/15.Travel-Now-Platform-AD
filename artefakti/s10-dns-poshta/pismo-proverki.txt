@@ -1,0 +1,114 @@
+Проверки за част 1 (писмата). Само пасивни заявки.
+DNS: през публичния резолвер на Google (https://dns.google/resolve?name=<име>&type=<тип>), 2026-12-10 03:51 UTC.
+Еквивалент на gw: dig <име> <тип> +short
+
+=== Писмо A: From: communication@unicreditbulbank.info ===
+
+# 1.4 DKIM ключът (d=unicreditbulbank.info, s=default)
+$ dig TXT default._domainkey.unicreditbulbank.info +short
+"v=DKIM1; k=rsa; p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCpuGwDIW0HijES8Lvy4gdKMVPOcVEGYwWBFlxkrOXb5pEBGjGJw/634b+ZpBY6Js5FUztM1Z5D0TIV9/rV1NtADGRyf4FZcTdTcohbtoCqcWIBkzPAe5O/R2JADZuulxUI+CkLfg3fr6icnVvABIcD1M4PXNta4qEBvAFgduR6cQIDAQAB;"
+-> има ключ p=...; началото MIGfMA0 означава RSA 1024 бита (днес се препоръчват 2048).
+
+# 1.5 SPF на домейна от плика (smtp.mailfrom=communication@unicreditbulbank.info)
+$ dig TXT unicreditbulbank.info +short | grep spf1
+"v=spf1 ip4:109.160.9.0/24 include:_spf.marketing-communications.info include:_netblocks.whiteimage.eu ip4:195.68.201.23/24 ip4:195.68.201.24/24 -all"
+-> 109.160.9.38 (изпращащият сървър) е в 109.160.9.0/24, окончание -all.
+
+# 1.5 DMARC на домейна в From:
+$ dig TXT _dmarc.unicreditbulbank.info +short
+"v=DMARC1; p=reject; rua=mailto:dmarc-aggr@unicreditbulbank.info; pct=100; ruf=mailto:dmarc-forensic@unicreditbulbank.info; fo=0:d:s; aspf=r; adkim=r;"
+
+# Други записи
+$ dig MX unicreditbulbank.info +short
+20 mx.unicreditbulbank.info.
+$ dig A mx.unicreditbulbank.info +short
+109.160.9.38
+$ dig -x 109.160.9.38 +short
+mx.unicreditbulbank.info.
+$ dig A cp.f2fnetwork.net +short
+109.160.9.19
+$ dig NS unicreditbulbank.info +short
+a1-226.akam.net. a2-66.akam.net. a3-66.akam.net. a4-64.akam.net. a9-66.akam.net. a10-65.akam.net.
+$ dig DS unicreditbulbank.info +short
+(няма; домейнът не е подписан с DNSSEC)
+
+# 1.5 whois (RDAP на регистъра .info: https://rdap.identitydigital.services/rdap/domain/unicreditbulbank.info)
+Domain: unicreditbulbank.info
+Registration: 2014-07-08T14:18:18Z
+Expiration:   2027-07-08T14:18:18Z
+Last changed: 2026-08-12T06:38:37Z
+Registrar:    PDR Ltd. d/b/a PublicDomainRegistry.com
+Status:       client transfer prohibited
+DNSSEC:       delegationSigned=false
+
+# Чий е IP адресът 109.160.9.38 (RIPE RDAP: https://rdap.db.ripe.net/ip/109.160.9.38)
+netname: MARKETING-COMMUNICATIONS-NET, 109.160.9.0 - 109.160.9.255, country BG
+descr:   Marketing communications ltd. / Virtual Machines Infrastructure
+-> външна фирма за масови писма, същата като include:_spf.marketing-communications.info в SPF.
+
+# Потвърждение от официалния сайт на банката (unicreditbulbank.bg)
+https://www.unicreditbulbank.bg/en/individual-clients/everyday-banking/cybersecurity-tips/
+"Emails coming from the bank must end with @unicreditgroup.bg, @unicreditbulbank.info, @feedback.unicreditbulbank.bg."
+
+# За сравнение: основният домейн на банката unicreditbulbank.bg
+$ dig MX unicreditbulbank.bg +short
+10 mxa-003da202.gslb.pphosted.com.
+10 mxb-003da202.gslb.pphosted.com.
+$ dig TXT unicreditbulbank.bg +short | grep spf1
+"v=spf1 include:%{ir}.%{v}.%{d}.spf.has.pphosted.com ~all"
+$ dig TXT _dmarc.unicreditbulbank.bg +short
+"v=DMARC1; p=quarantine; ri=86400; rua=mailto:dmarc@UniCreditbulbank.BG,mailto:dmarc_rua@emaildefense.proofpoint.com; ruf=mailto:dmarc@Unicreditbulbank.BG,mailto:dmarc_ruf@emaildefense.proofpoint.com"
+
+=== Писмо B: From: info@pulsehomes.bg (папка Спам) ===
+DNS: 2026-12-10 03:54 UTC
+
+# 1.4 DKIM ключът (d=pulsehomes.bg, s=kl2)
+$ dig TXT kl2._domainkey.pulsehomes.bg +short
+kl2.domainkey.u161779.wl030.sendgrid.net.
+"k=rsa; t=s; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAu/TgNziu/F6lDwPHmTKXWJ2nALXeLSofw4LfhkomIIk1P3mTHOjHlA/bu7b6xaySuZTb5ylCCZHeNL2TH3z+4dFyPoX6je6DZgXc8NZdebBICWWKsqxbBbQRzM+1L3MJpLEodxVLJmfZdgFsH0ZWQhXf+kBtQJC2uYoqUGC8Vh7OysE0fXJJDZ2HIkSapQ2YQQz8ORpFpPLJkXvU59DgycxdI7aOvOJIGhHxAYCCDJs92JqNjEnbq5te7YYF2QfX3OLFlMl+EIzdDcruFklCjaircxUZQJMXke/96nZfQv7lG+DacxHOzth0+7dtSqYllNblVe6IKgM7tsDNylualQIDAQAB"
+-> CNAME към SendGrid, има ключ p=... (RSA 2048 бита, MIIBIj...).
+# вторият подпис (d=sendgrid.info, s=smtpapi) е на самия SendGrid, не е изравнен с From:
+$ dig TXT smtpapi._domainkey.sendgrid.info +short
+"k=rsa; t=s; p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDPtW5iwpXVPiH5FzJ7Nrl8USzuY9zqqzjE0D1r04xDN6qwziDnmgcFNNfMewVKN2D1O+2J9N14hRprzByFwfQW76yojh54Xu3uSbQ3JP0A7k8o8GutRF8zbFUA8n0ZH2y0cIEjMliXY4W4LwPA7m4q0ObmvSjhd63O9d8z1XkUBwIDAQAB"
+
+# 1.5 SPF на домейна от плика (smtp.mailfrom=bounces+...@info.pulsehomes.bg)
+$ dig TXT info.pulsehomes.bg +short
+u161779.wl030.sendgrid.net.
+"v=spf1 include:sendgrid.net ~all"
+-> info.pulsehomes.bg е CNAME към SendGrid; 167.89.55.148 е сървър на SendGrid (Klaviyo праща през SendGrid), окончание ~all.
+
+# 1.5 DMARC на домейна в From:
+$ dig TXT _dmarc.pulsehomes.bg +short
+"v=DMARC1; p=none"
+-> само наблюдение, без rua= (никой не получава отчети).
+
+# Други записи
+$ dig TXT pulsehomes.bg +short
+"v=spf1 +a +mx +ip4:185.45.66.50 +ip4:185.45.67.50 +include:smtp-out.spf.superhosting.bg +include:klaviyo-mail.com +include:edison.spf.superhosting.bg ~all"
+"google-site-verification=VK0dIBjx1b9OVzxj5UTpjHQPD4V0ki1qsPaStBVmlfY"
+"klaviyo-site-verification=V2BKeB"
+-> klaviyo-site-verification=V2BKeB съвпада с X-Kmail-Account: V2BKeB в писмото.
+$ dig MX pulsehomes.bg +short
+0 pulsehomes.bg.
+$ dig NS pulsehomes.bg +short
+ns253.superhosting.bg. ns254.superhosting.bg.
+$ dig A pulsehomes.bg +short
+185.45.66.117
+$ dig DS pulsehomes.bg +short
+(няма; не е подписан с DNSSEC)
+$ dig A o1297.shared.klaviyomail.com +short
+167.89.55.148
+$ dig -x 167.89.55.148 +short
+o1297.shared.klaviyomail.com.
+
+# 1.5 whois pulsehomes.bg (https://www.register.bg/ → Справки → WHOIS, 2026-12-10)
+DOMAIN NAME:	pulsehomes.bg
+registration status: busy, active
+requested on: 19-12-2023 10:20:15 EET
+initially activated on: 20-12-2023 10:33:49 EET
+expires on: 19-12-2027 23:59:59 EET
+REGISTRANT: BALKAN ASSET MANAGEMENT EAD, ul. Okolovrasten pat 251E, SOFIA, 1766, BULGARIA
+    <личният имейл и телефон на лицето за контакт са премахнати>
+NAME SERVER INFORMATION: ns253.superhosting.bg, ns254.superhosting.bg
+DNSSEC: Inactive
+-> регистрантът е на същия адрес (Околовръстен път 251), който Pulse Homes дава в писмото.
