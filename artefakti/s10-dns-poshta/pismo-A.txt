@@ -1,0 +1,36 @@
+Delivered-To: <ученик>
+Received: by 2002:a05:6022:b1cf:10b0:11d:a21:4f1c with SMTP id i15-n1csp421173laq; Thu, 3 Dec 2026 09:20:18 -0800 (PST)
+X-Received: by 2002:a05:6000:4a14:b0:49d:7e8c:e89c with SMTP id ffacd0b85a97d-4abb6a26cfbmr82251069f8f.42.1796318418305; Thu, 03 Dec 2026 09:20:18 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796318418; cv=none; d=google.com; s=arc-20260327; b=i444b/UW+tHADy0POBbFqECs0PIl1OxOduIj9yM8VJXQ8pEyP/0vWgs5RaACFE3cob oTBufP7IKGOqUHPFUe3VQNavWU3+KKQvfECyjr5Q4OPhZD5uhPME6DkuMLB6htdKpKOH Peg7p3cxeJwsYv8O0qVMBg/sEc+J4j0n9InO5CQeSli5wcM3el+AMNVG7N07Y8vgzbKb 8aDS0BxohAul69kqq8aQlOuYK3RYYUmFp14EIY6jrDz3gboe2uBBi7IxI6mMnCbc//Ky d0KkGiRjRe3x2gzPxQjiHLXU5MUop3aYYLnoN7zMgkqZkX0BCck+1xDejKOpDyUwCNwF Wj+g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327; h=dkim-signature:mime-version:organization:date:subject:to:from :reply-to:message-id:dkim-signature; bh=R0wULvNdKLNgnFoWIAWqK9Vu5CDDYSxXh8kq/S6Z3jI=; fh=3QonMuPbutF2pHV0BACoUmOzuxfvX4/8YfoyLeXkCNM=; b=HiSM5ms5JpLXajQeiYk2HjoAwE0sO7CPFgakpDuWEohUSdx9aq0ujs5Gl4df510HTJ wwQkP8aunZnW99Jka/q1YxL8CIDGVzRX4593l4jl0fjhNzxRJc+gYele+58xx2d3tQ3V etN10CRt8OcZWeYlNqjFNy+1jSNz3JTUXpSRhifmm9P8q7umnWv80vIqhiFQcit8Ctzb cYaQhAfNbOgqb6sfuFKbzAqkNOtHxwusexxkoJ/qrkt8yaBd7ZoQ5V4DqfoyoVJ/9vMu CqSiLCu8ImWFlfGl3uPkLEr7zjwfxq3peNDXOTOBdu0zLtHB1g2uCDBB3nOp66MTB7dB 5xTA==; dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com; dkim=pass header.i=@unicreditbulbank.info header.s=default header.b=JCijR65r; dkim=pass header.i=@unicreditbulbank.info header.s=default header.b=MKieF9tT; spf=pass (google.com: domain of communication@unicreditbulbank.info designates 109.160.9.38 as permitted sender) smtp.mailfrom=communication@unicreditbulbank.info; dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=unicreditbulbank.info
+Return-Path: <communication@unicreditbulbank.info>
+Received: from mx.unicreditbulbank.info (mx.unicreditbulbank.info. [109.160.9.38]) by mx.google.com with ESMTPS id ffacd0b85a97d-4d17632e08bsi286182f8f.239.2026.12.03.09.20.18 for <ученик> (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128); Thu, 03 Dec 2026 09:20:18 -0800 (PST)
+Received-SPF: pass (google.com: domain of communication@unicreditbulbank.info designates 109.160.9.38 as permitted sender) client-ip=109.160.9.38;
+Authentication-Results: mx.google.com; dkim=pass header.i=@unicreditbulbank.info header.s=default header.b=JCijR65r; dkim=pass header.i=@unicreditbulbank.info header.s=default header.b=MKieF9tT; spf=pass (google.com: domain of communication@unicreditbulbank.info designates 109.160.9.38 as permitted sender) smtp.mailfrom=communication@unicreditbulbank.info; dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=unicreditbulbank.info
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=unicreditbulbank.info; s=default; h=Content-Type:MIME-Version:Date:Subject: To:From:Reply-To:Message-ID:Sender:Cc:Content-Transfer-Encoding:Content-ID: Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc :Resent-Message-ID:In-Reply-To:References:List-Id:List-Help:List-Unsubscribe: List-Subscribe:List-Post:List-Owner:List-Archive; bh=R0wULvNdKLNgnFoWIAWqK9Vu5CDDYSxXh8kq/S6Z3jI=; b=JCijR65r/t+J+qjfV2FSEBOsvJ VeIO6Q5YjxVSOYS3e/x5x9iY5vdczBJroPmsjyrYK2TVSPQu/mR/UKIieMzT0kHK9iBKYFPjotTdT 4Y6lh08QA0UFtIvrX6J/5hwl7LnPey1X1xeJJvSIRw/VhAzLdO30juGJoVaPWSdq0sHI=;
+Received: from [192.168.155.3] (port=62686 helo=mailer.unicreditbulbank.info) by cp.f2fnetwork.net with esmtpsa
+  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.96.2) (envelope-from <communication@unicreditbulbank.info>) id 1xZATc-00BKBH-1p for <ученик>; Thu, 03 Dec 2026 19:20:16 +0200
+Message-ID: <8f485ef500f38a81a69cd57e01f5ded0a07871@unicreditbulbank.info>
+Reply-To: UniCredit Bulbank <communication@unicreditbulbank.info>
+From: UniCredit Bulbank <communication@unicreditbulbank.info>
+To: <ученик>
+Subject: =?utf-8?B?0J/RgNC+0LzRj9C90LAg0LIg0L7QsdGJ0Lgg0YPRgdC70L7QstC40Y8v?= =?utf-8?B?IENoYW5nZSB0byB0aGUgR2VuZXJhbCBUZXJtcyBhbmQgQ29uZGl0aW9u?= =?utf-8?B?cw==?=
+Date: Thu, 3 Dec 2026 19:19:59 +0200
+Organization: UniCredit Bulbank
+MIME-Version: 1.0
+Content-Type: multipart/related; boundary="204801ab68ffd5da69c38aaa6eab84827426"
+DKIM-Signature: v=1; c=relaxed/relaxed; a=rsa-sha256; s=default; d=unicreditbulbank.info; t=1796318399; h=message-id:from:to:subject:date:mime-version; bh=R0wULvNdKLNgnFoWIAWqK9Vu5CDDYSxXh8kq/S6Z3jI=; b=MKieF9tT/+akLD19BrmOE+PqqRuCWdIi/MJ2Zjh/57G8Fstiq/eVmrIB5HhDpDux8gpT lRuGK5WmQscgRx5lpeYi45BHeeI9l00gPl86FWBbbqisE+cMpbl81DIS/LybedNZJH7Jc8 +y8qtdBTFXi8qpgoPdax3RjU23V7FFJTs=
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - cp.f2fnetwork.net
+X-AntiAbuse: Original Domain - gmail.com
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - unicreditbulbank.info
+X-Get-Message-Sender-Via: cp.f2fnetwork.net: authenticated_id: communication@unicreditbulbank.info
+X-Authenticated-Sender: cp.f2fnetwork.net: communication@unicreditbulbank.info
+X-Source:
+X-Source-Args:
+X-Source-Dir:
+
+[Тялото на писмото е премахнато. Адресът на получателя е заменен с <ученик>.]
+[Декодирана тема: „Промяна в общи условия/ Change to the General Terms and Conditions“]
