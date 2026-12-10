@@ -1,0 +1,77 @@
+# Час 10, част 2: DNS записите на pochivka.bg (Почивка.бг)
+# Дата: 2026-12-10, 03:40–03:42 UTC. Само пасивни DNS заявки, без сканиране и без връзка с фирмата.
+# Резолвер: публичният резолвер на Google (8.8.8.8) през DNS-over-HTTPS, https://dns.google/resolve?name=<име>&type=<тип>&do=1
+# Защо не dig от gw: тази сесия нямаше достъп до VirtualBox. Еквивалентните команди са дадени над всеки резултат.
+# Status=0 е NOERROR, Status=3 е NXDOMAIN. AD=true значи, че резолверът е проверил DNSSEC подписите.
+# Формат на всеки ред от отговора: име TTL тип данни (тип 1=A, 2=NS, 6=SOA, 15=MX, 16=TXT).
+
+## 1. MX: пощенските сървъри
+# dig MX pochivka.bg +short   |   Resolve-DnsName pochivka.bg -Type MX
+pochivka.bg MX  Status=0 AD=false
+pochivka.bg. 61 15 0 mx.pochivka.bg.
+
+# dig A mx.pochivka.bg +short
+mx.pochivka.bg A  Status=0 AD=false
+mx.pochivka.bg. 300 1 83.222.185.155
+
+## 2. SPF
+# dig TXT pochivka.bg +short   |   Resolve-DnsName pochivka.bg -Type TXT
+pochivka.bg TXT  Status=0 AD=false
+pochivka.bg. 300 16 google-site-verification=Se87mOc6w2oJKsw1RRrSrUZ4M4IUx5T-ze9AdG6_3dE
+pochivka.bg. 300 16 v=spf1 +ip4:78.128.2.5 +ip4:78.128.2.17 +ip4:91.230.194.82 +ip4:83.222.185.155 a:bgstay.com a:node01.bgstay.com a:node03.bgstay.com a mx -all
+
+## 3. DMARC
+# dig TXT _dmarc.pochivka.bg +short   |   Resolve-DnsName _dmarc.pochivka.bg -Type TXT
+_dmarc.pochivka.bg TXT  Status=0 AD=false
+_dmarc.pochivka.bg. 300 16 v=DMARC1;p=quarantine;pct=100;rua=mailto:dkim_report@pochivka.bg;ruf=mailto:dkim_fail@pochivka.bg;
+
+## 4. DNSSEC
+# dig DS pochivka.bg @1.1.1.1 +short   |   Resolve-DnsName pochivka.bg -Type DS -Server 1.1.1.1
+pochivka.bg DS  Status=0 AD=true
+(няма DS запис; в Authority е SOA на зоната bg.: bg. a.nic.bg. hostmaster.register.bg. 2026121005 10800 1800 2592000 10800)
+# AD=true тук значи само, че отговорът „няма DS“ е подписан от bg., т.е. доказано е, че pochivka.bg НЕ е подписан.
+
+# dig DNSKEY pochivka.bg +short
+pochivka.bg DNSKEY  Status=0 AD=false
+(няма DNSKEY; в Authority: pochivka.bg. archer.ns.cloudflare.com. dns.cloudflare.com. 2421475931 10000 2400 604800 1800)
+
+# dig NS pochivka.bg +short
+pochivka.bg NS  Status=0 AD=false
+pochivka.bg. 21600 2 nova.ns.cloudflare.com.
+pochivka.bg. 21600 2 archer.ns.cloudflare.com.
+
+## 5. MTA-STS (и TLS-RPT)
+# dig TXT _mta-sts.pochivka.bg +short   |   Resolve-DnsName _mta-sts.pochivka.bg -Type TXT
+_mta-sts.pochivka.bg TXT  Status=0 AD=false
+(няма TXT запис)
+
+# dig TXT _smtp._tls.pochivka.bg +short
+_smtp._tls.pochivka.bg TXT  Status=0 AD=false
+(няма TXT запис)
+
+# В браузъра: https://mta-sts.pochivka.bg/.well-known/mta-sts.txt
+# Резултат: пренасочва към началната страница https://pochivka.bg („3755 Хотели - сравни цени и оферти - Почивка.бг“), файл с политика няма.
+# (mta-sts.pochivka.bg A → 104.21.21.106, 172.67.197.244: същите адреси като сайта, Cloudflare)
+
+## 6. DANE
+# dig TLSA _25._tcp.mx.pochivka.bg +short
+_25._tcp.mx.pochivka.bg TLSA  Status=3 AD=false
+(NXDOMAIN: няма TLSA запис)
+
+## Допълнително
+# dig CAA pochivka.bg +short
+pochivka.bg CAA  Status=0 AD=false
+(няма CAA запис)
+
+# dig A pochivka.bg +short
+pochivka.bg. 300 1 104.21.21.106
+pochivka.bg. 300 1 172.67.197.244
+
+## 7. internet.nl, тест за поща (2026-12-10 03:42 UTC, https://internet.nl/mail/pochivka.bg/2126956/)
+Общ резултат: 70%
+Failed: Modern address (IPv6): IPv6 addresses for mail server(s) – failed
+Failed: Signed domain names (DNSSEC): DNSSEC existence – failed (за домейна и за MX)
+Passed: Authenticity marks against phishing: DMARC existence, DMARC policy, DKIM existence, SPF existence, SPF policy – passed
+Failed: Secure mail server connection (STARTTLS and DANE): STARTTLS available – passed; TLS version, cipher suites – passed;
+        Hash function for key exchange – failed; DANE existence – failed; CAA for mail server – recommendation
+Passed: Route authorisation (RPKI)
