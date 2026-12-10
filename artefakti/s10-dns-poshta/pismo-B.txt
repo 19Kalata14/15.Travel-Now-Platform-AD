@@ -1,0 +1,36 @@
+Delivered-To: <ученик>
+Received: by 2002:a05:6022:b1cf:10b0:11d:a21:4f1c with SMTP id i15-n1csp6364010laq; Tue, 8 Dec 2026 07:05:33 -0800 (PST)
+X-Received: by 2002:a05:620a:370f:b0:949:caf1:48d2 with SMTP id af79cd13be357-94a827f131fmr2021474585a.45.1796742332956; Tue, 08 Dec 2026 07:05:32 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796742332; cv=none; d=google.com; s=arc-20260327; b=nIgB2wrfxKXeW01NDtv+WIJGcRRU/3Z+eZ6OnoalSI9d74oU7QWXedghjiIktqdTfB PPqhBaHxpfUVLIWZ573Eld7IE5KdN1hebeP7oeqa7gJpwhfb5632laB49h16MtKMcEL+ xRS/688qGkcozSy8HWIEK1bHVIB/GizpSaOKwhABHmKmxVDNnecN8RvipdrJMAWSWAQv ndflDzrWwqVprggkGXJJyeSkC6h4X9RA5mpSQR2MRlCTPUXFIfM9QvO9NXgX8bGM6OmO ngvz6eHler7PdwxOIePlemmG5hOSZbnnHv1vK6+530+1BYyEJDHaNq7JZrEF8q+jwV/f gGRg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327; h=to:list-unsubscribe-post:list-unsubscribe:feedback-id:subject :message-id:mime-version:from:date:dkim-signature:dkim-signature; bh=/qqx9cplrapnDfJnd37ziUBz6tlHrX0xOSsfANx4VGo=; fh=3QonMuPbutF2pHV0BACoUmOzuxfvX4/8YfoyLeXkCNM=; b=ktBG5q+SltOAEvSuSgZ1poobL9A2RCRT75WztVFfxMgLPG0Cy6kDtjP5LOKWa4+zYg loeWMhdYoMtb5FQO/W0GLHAaVL4TPjBvxqyhOeTXHHEUjMaflPsm2YPMdtRlszmIEz1r Y6RCk+Zr7WLitXvxzA+mrJ1CrQ8nWx+OzgHwunSPEsaUhhCFJ6ajAXfTb/o+Ub5eijBQ /JSiB9GxioTa9lKORgSy39HPqx34jIkBkGhYbIPcZmM43CGwlafCyw4OKPYT63U+7n/7 F3Ubi6XfFHRJMOFPX+mWr68Yooz+QjbYBlPI+LS2Im+OUg/mTWfxSYzvunjKYYVJIhym DyqQ==; dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com; dkim=pass header.i=@pulsehomes.bg header.s=kl2 header.b=J+g2z5Er; dkim=pass header.i=@sendgrid.info header.s=smtpapi header.b=sfsruc5N; spf=pass (google.com: domain of bounces+47229475-5f77-<ученик>@info.pulsehomes.bg designates 167.89.55.148 as permitted sender) smtp.mailfrom="bounces+47229475-5f77-<ученик>@info.pulsehomes.bg"; dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=pulsehomes.bg
+Return-Path: <bounces+47229475-5f77-<ученик>@info.pulsehomes.bg>
+Received: from o1297.shared.klaviyomail.com (o1297.shared.klaviyomail.com. [167.89.55.148]) by mx.google.com with ESMTPS id af79cd13be357-94a7f59dba9si1029118985a.283.2026.12.08.07.05.32 for <ученик> (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128); Tue, 08 Dec 2026 07:05:32 -0800 (PST)
+Received-SPF: pass (google.com: domain of bounces+47229475-5f77-<ученик>@info.pulsehomes.bg designates 167.89.55.148 as permitted sender) client-ip=167.89.55.148;
+Authentication-Results: mx.google.com; dkim=pass header.i=@pulsehomes.bg header.s=kl2 header.b=J+g2z5Er; dkim=pass header.i=@sendgrid.info header.s=smtpapi header.b=sfsruc5N; spf=pass (google.com: domain of bounces+47229475-5f77-<ученик>@info.pulsehomes.bg designates 167.89.55.148 as permitted sender) smtp.mailfrom="bounces+47229475-5f77-<ученик>@info.pulsehomes.bg"; dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=pulsehomes.bg
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pulsehomes.bg; h=content-type:date:from:mime-version:subject:feedback-id: list-unsubscribe:list-unsubscribe-post:to:cc:content-type:date:feedback-id:from: subject:to; s=kl2; t=1796742331; bh=/qqx9cplrapnDfJnd37ziUBz6tlHrX0xOSsfANx4VGo=; b=J+g2z5ErAjy5u2EO0ns3GJ7BFRHBK71ATJ35uZ4Skhd80MfTVNcPqEnK68siC7oQt0r7 6ZT9wkQuKVbIJ3hn2bm6YbhhryweqYtbp2Cnxqdn1GoYXnvtHFWW6WUJMtzgLwIL98n5eX oBS3zGIQ55YPgdfp5rSQweTQ1yt9Uc88zLYTAERdwMYJmqLsBxqNP96hpe7YMKmEOqf1lm bkBSJI1JRB1X1v2+AE0mtPg23/FZspBoU/mtGh2gQITteykHSI8gSskEQM9gn7v0YswLUj uOC0DbLV8SD6W2tUKEXiTYACcUQjvW6WIu4cyoi7zVzJ7fsCLlN/+xafq0VuZ54A==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sendgrid.info; h=content-type:date:from:mime-version:subject:feedback-id: list-unsubscribe:list-unsubscribe-post:to:cc:content-type:date:feedback-id:from: subject:to; s=smtpapi; t=1796742331; bh=/qqx9cplrapnDfJnd37ziUBz6tlHrX0xOSsfANx4VGo=; b=sfsruc5NAl00X58vRNfU4KGmgYxmy1734kEJejSr4VzO1GCCuK8Q5xR4oiiG3uzcjz/K MQ1TnpXJiCMXf9qu4tFtBYZNr/fQ7V9cIb73C9d87MqAnoIuv734Tmd/PK1Ul6oqB4Vmvi j2+Sfm5tKi7ApOjrrDdpVGYrKRqx/2+Tk=
+Received: by recvd-canary-6fb5ddc879-9hhj5 with SMTP id recvd-canary-6fb5ddc879-9hhj5-1-6B181CBB-97 2026-12-08 15:05:31.369827584 +0000 UTC m=+2818621.443964388
+Received: from NDcyMjk0NzU (unknown) by geopod-ismtpd-134 (SG) with HTTP id SO4ra8FBRoedVtccN5IT5Q Tue, 08 Dec 2026 15:05:31.359 +0000 (UTC)
+Content-Type: multipart/alternative; boundary=4e80eabccfc9e295c2529f0284b80a6f130bdbbcfb3ddbd1a10286d93354
+Date: Tue, 08 Dec 2026 15:05:31 +0000 (UTC)
+From: Pulse Homes <info@pulsehomes.bg>
+Mime-Version: 1.0
+Message-ID: <SO4ra8FBRoedVtccN5IT5Q@geopod-ismtpd-134>
+Subject: =?UTF-8?B?0J7RgdGC0LDQvdC4LiDQodC70LXQtNCy0LDRidCw0YLQsA==?= =?UTF-8?B?INC30LjQvNCwIOKAkyDQsiDRgdC+0LHRgdGC0LLQtdC9?= =?UTF-8?B?INC00L7QvCDQsiDQkdCw0L3Rjy4=?=
+Feedback-ID: 01M8YEQPVSGNRCXB0P6RPDSHRN:V2BKeB:28093245185:kl
+List-Unsubscribe: <https://manage.kmail-lists.com/subscriptions/unsubscribe?<личен линк за отписване, премахнат>>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+X-Kmail-Account: V2BKeB
+X-Kmail-Message: 01M8YEQPXAXP1SQ7RA0VPR2GCD
+X-Kmail-Ops: 01M7TV76S52793Y0M3XZK632EG
+X-Report-Abuse: Please report any spam or abuse to: abuse@klaviyo.com
+X-SG-EID: <премахнат>
+X-SG-ID: <премахнат>
+To: <ученик>
+X-Entity-ID: u001.JfF5hsEk+ExiEKCs9zWt7w==
+
+[Тялото на писмото е премахнато. Адресът на получателя е заменен с <ученик> (и в адреса за връщане bounces+...).]
+[Личният линк за отписване и кодираните следящи заглавия X-SG-EID/X-SG-ID са премахнати.]
+[Декодирана тема: „Остани. Следващата зима – в собствен дом в Баня.“]
+[„NDcyMjk0NzU“ в най-долния Received е base64 на 47229475, номерът на акаунта в SendGrid (същият като в bounces+47229475).]
